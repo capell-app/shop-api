@@ -1,0 +1,42 @@
+{
+    "package": "shop-api",
+    "composerName": "capell-app/shop-api",
+    "generatedFor": "shared-capell-screenshot-runner",
+    "provenancePolicy": "runner-only-v1",
+    "requiresInstalledPackage": true,
+    "composerRequires": ["capell-app/shop-api", "capell-app/shop"],
+    "outputDirectory": "packages/shop-api/docs/screenshots",
+    "entries": [
+        {
+            "id": "shop-api-host-integration",
+            "title": "A host app's product card and basket built from Shop API responses.",
+            "package": "shop-api",
+            "surface": "frontend",
+            "targetType": "frontend-url",
+            "target": "/screenshot-fixtures/shop-api/host-integration",
+            "url": "/screenshot-fixtures/shop-api/host-integration",
+            "user": false,
+            "waitFor": "[data-shop-api-capture-total]",
+            "colorSchemes": ["light"],
+            "viewport": "desktop",
+            "fullPage": true,
+            "required": false,
+            "notes": "Shop API is headless, so this captures a host integration. The setup command seeds a disposable Store and a host token limited to checkout, and binds a profile to it. The entry's page makes real offer, cart, cart line and checkout requests through the application's HTTP kernel with that token, then shows the host app's own product card and basket beside each request and response. No order is placed and no payment provider is contacted.",
+            "fixtureKind": "documentation-outcome-fixture",
+            "useCase": "A developer builds their own app's checkout on Capell Shop through the authenticated API.",
+            "entryState": {
+                "state": "host-integration",
+                "tokenPlaceholder": "{attempt-token}",
+                "setup": {
+                    "command": "capell:shop-api-screenshot-state",
+                    "args": []
+                },
+                "restore": {
+                    "command": "capell:shop-api-screenshot-state",
+                    "args": []
+                }
+            },
+            "screenshotPath": "packages/shop-api/docs/screenshots/shop-api-host-integration.png"
+        }
+    ]
+}

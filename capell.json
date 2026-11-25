@@ -1,0 +1,173 @@
+{
+    "manifest-version": 3,
+    "kind": "package",
+    "capellApiVersion": "^1.0",
+    "version": "1.x-dev",
+    "product": {
+        "group": "Capell Commerce",
+        "tier": "premium",
+        "bundle": "commerce"
+    },
+    "commands": {
+        "install": null,
+        "setup": null,
+        "demo": null,
+        "doctor": null
+    },
+    "actions": {},
+    "settings": [],
+    "permissions": [],
+    "capabilities": ["provider-adapters"],
+    "contributionTraceability": {
+        "deferredContributions": []
+    },
+    "name": "capell-app/shop-api",
+    "slug": "shop-api",
+    "displayName": "Shop API",
+    "description": "Authenticated headless checkout for Capell Shop.",
+    "namespace": "Capell\\ShopApi",
+    "surfaces": ["delivery", "shared"],
+    "dependencies": {
+        "requires": ["capell-app/core", "capell-app/shop"],
+        "supports": [],
+        "conflicts": []
+    },
+    "providers": {
+        "metadata": [
+            "Capell\\ShopApi\\Providers\\ShopApiMigrationMetadataServiceProvider"
+        ],
+        "install": [],
+        "runtime": ["Capell\\ShopApi\\Providers\\ShopApiServiceProvider"],
+        "admin": [],
+        "frontend": []
+    },
+    "contributes": [
+        {
+            "type": "health-check",
+            "class": "Capell\\ShopApi\\Health\\ShopApiHealthCheck"
+        },
+        {
+            "type": "route",
+            "class": "Capell\\ShopApi\\Manifest\\ShopApiRouteContribution",
+            "namePrefix": "shop-api.v1."
+        },
+        {
+            "type": "migration",
+            "class": "Capell\\ShopApi\\Manifest\\ShopApiMigrationsContribution",
+            "tables": ["shop_api_carts"],
+            "migrationFiles": ["2026_11_19_000001_create_shop_api_carts_table"]
+        }
+    ],
+    "database": {
+        "migrations": true,
+        "settings": false,
+        "requiredTables": ["shop_api_carts"],
+        "migrationGroup": "content-product"
+    },
+    "security": {
+        "riskTier": "critical",
+        "publicSurface": {
+            "routeNames": [
+                "GET /api/v1/shop/{profile}/carts/{cart} (shop-api.v1.carts.show)",
+                "GET /api/v1/shop/{profile}/carts/{cart}/orders/{reference} (shop-api.v1.orders.show)",
+                "GET /api/v1/shop/{profile}/offers (shop-api.v1.offers.show)",
+                "POST /api/v1/shop/{profile}/carts (shop-api.v1.carts.create)",
+                "POST /api/v1/shop/{profile}/carts/{cart}/checkout (shop-api.v1.checkout.quote)",
+                "POST /api/v1/shop/{profile}/carts/{cart}/orders (shop-api.v1.orders.place)",
+                "POST /api/v1/shop/{profile}/carts/{cart}/orders/{reference}/payment (shop-api.v1.payments.start)",
+                "PUT /api/v1/shop/{profile}/carts/{cart}/lines (shop-api.v1.carts.lines.set)"
+            ],
+            "auth": "authenticated",
+            "csrfExemptRoutes": [
+                "POST /api/v1/shop/{profile}/carts (shop-api.v1.carts.create)",
+                "POST /api/v1/shop/{profile}/carts/{cart}/checkout (shop-api.v1.checkout.quote)",
+                "POST /api/v1/shop/{profile}/carts/{cart}/orders (shop-api.v1.orders.place)",
+                "POST /api/v1/shop/{profile}/carts/{cart}/orders/{reference}/payment (shop-api.v1.payments.start)",
+                "PUT /api/v1/shop/{profile}/carts/{cart}/lines (shop-api.v1.carts.lines.set)"
+            ],
+            "signedRoutes": [],
+            "tokenizedRoutes": [
+                "GET /api/v1/shop/{profile}/carts/{cart} (shop-api.v1.carts.show)",
+                "GET /api/v1/shop/{profile}/carts/{cart}/orders/{reference} (shop-api.v1.orders.show)",
+                "GET /api/v1/shop/{profile}/offers (shop-api.v1.offers.show)",
+                "POST /api/v1/shop/{profile}/carts (shop-api.v1.carts.create)",
+                "POST /api/v1/shop/{profile}/carts/{cart}/checkout (shop-api.v1.checkout.quote)",
+                "POST /api/v1/shop/{profile}/carts/{cart}/orders (shop-api.v1.orders.place)",
+                "POST /api/v1/shop/{profile}/carts/{cart}/orders/{reference}/payment (shop-api.v1.payments.start)",
+                "PUT /api/v1/shop/{profile}/carts/{cart}/lines (shop-api.v1.carts.lines.set)"
+            ],
+            "webhookRoutes": [],
+            "throttledRoutes": [
+                "GET /api/v1/shop/{profile}/carts/{cart} (shop-api.v1.carts.show)",
+                "GET /api/v1/shop/{profile}/carts/{cart}/orders/{reference} (shop-api.v1.orders.show)",
+                "GET /api/v1/shop/{profile}/offers (shop-api.v1.offers.show)",
+                "POST /api/v1/shop/{profile}/carts (shop-api.v1.carts.create)",
+                "POST /api/v1/shop/{profile}/carts/{cart}/checkout (shop-api.v1.checkout.quote)",
+                "POST /api/v1/shop/{profile}/carts/{cart}/orders (shop-api.v1.orders.place)",
+                "POST /api/v1/shop/{profile}/carts/{cart}/orders/{reference}/payment (shop-api.v1.payments.start)",
+                "PUT /api/v1/shop/{profile}/carts/{cart}/lines (shop-api.v1.carts.lines.set)"
+            ]
+        },
+        "sensitiveData": {
+            "encryptedFields": [
+                "Capell\\ShopApi\\Models\\ShopApiCart::$shop_cart_token"
+            ],
+            "hashedTokenFields": [],
+            "redactedOutputClasses": [],
+            "plaintextJustifications": []
+        },
+        "publicOutput": {
+            "cacheSafe": false,
+            "forbidAuthoringSurface": true,
+            "forbidSecrets": true,
+            "forbidPublicBladeQueries": true
+        },
+        "externalHttpClients": {
+            "requiresTimeouts": false,
+            "requiresSecretRedaction": false,
+            "clients": []
+        },
+        "adminSurface": {
+            "authorization": "none",
+            "permissions": []
+        }
+    },
+    "performance": {
+        "frontendRenderBudgetMs": 0,
+        "adminQueryBudget": 0,
+        "cacheTags": [],
+        "cacheSafety": {
+            "cacheable": false,
+            "variesBy": [],
+            "sensitiveOutput": true,
+            "invalidationSources": [],
+            "queueInvalidation": false
+        }
+    },
+    "healthChecks": [
+        {
+            "key": "shop-api.package-health",
+            "label": "Shop API routes, tables and Shop capabilities are loaded.",
+            "class": "Capell\\ShopApi\\Health\\ShopApiHealthCheck",
+            "severity": "critical",
+            "surface": "delivery"
+        }
+    ],
+    "commercial": {
+        "proposedLicense": "paid",
+        "requestedCertification": "first-party",
+        "supportPolicy": "priority",
+        "privateDocsRequested": true
+    },
+    "marketplace": {
+        "summary": "Authenticated headless checkout for Capell Shop.",
+        "screenshots": [
+            {
+                "path": "docs/screenshots/shop-api-host-integration.png",
+                "alt": "A host app's product card and basket beside the Shop API requests and responses that build them.",
+                "caption": "A host app builds its own checkout on Shop API: the offer, cart, cart line and checkout calls and what each returns."
+            }
+        ],
+        "categories": ["commerce"]
+    }
+}

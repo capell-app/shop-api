@@ -1,0 +1,12 @@
+{
+    "whyItMatters": {
+        "developers": {
+            "text": "A trusted integration uses the same Shop quote, reservation, order and payment attempt rules as Storefront. Its credential owns opaque cart handles and order references are available within their originating cart.",
+            "evidence": [
+                "src/Http/PurchaseController.php",
+                "src/Actions/CreateShopApiCartAction.php",
+                "tests/Feature/HeadlessPurchaseTest.php"
+            ]
+        }
+    }
+}

@@ -1,0 +1,275 @@
+{
+    "version": 4,
+    "package": "shop-api",
+    "scenarios": {
+        "default": {
+            "source": {
+                "ref": "HEAD",
+                "commit": "51bf05924109e3231ff274d2a726a7be853fec09",
+                "providers": {
+                    "Providers/ShopApiMigrationMetadataServiceProvider.php": "a6fa84ebddb0af12ca5f266140b8a197edade9455e5debb3af80edd0e81ac8e7",
+                    "Providers/ShopApiServiceProvider.php": "618a3184ced36fcd4d45b5e6bc200a29d5e6e4f2424dd45c7a4e1dbf46a32255"
+                },
+                "configure": null
+            },
+            "disabledContributions": [],
+            "surfaces": {
+                "config-defaults": {
+                    "capell-shop-api.php": {
+                        "profiles": []
+                    }
+                },
+                "config-keys": ["capell-shop-api", "capell-shop-api.profiles"],
+                "config-values": {
+                    "app.providers": [
+                        "Capell\\ShopApi\\Providers\\ShopApiServiceProvider",
+                        "Capell\\ShopApi\\Providers\\ShopApiMigrationMetadataServiceProvider"
+                    ]
+                },
+                "manifest-health": [
+                    [
+                        "shop-api.package-health",
+                        "Capell\\ShopApi\\Health\\ShopApiHealthCheck"
+                    ]
+                ],
+                "registries": {
+                    "Capell\\Core\\Support\\Migration\\MigrationRootRegistry": {
+                        "roots": {
+                            "capell-app/shop-api": [
+                                {
+                                    "root": "<package>/database/migrations",
+                                    "tables": {
+                                        "2026_11_19_000001_create_shop_api_carts_table": "shop_api_carts"
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                },
+                "routes": [
+                    [
+                        "shop-api.v1.offers.show",
+                        "api/v1/shop/{profile}/offers",
+                        ["GET", "HEAD"],
+                        [
+                            "Capell\\ShopApi\\Http\\PrivateShopApiResponse",
+                            "api",
+                            "Illuminate\\Routing\\Middleware\\ThrottleRequests:shop-api-ingress",
+                            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+                            "Capell\\ShopApi\\Http\\UseShopApiProfile",
+                            "Illuminate\\Routing\\Middleware\\ThrottleRequests:shop-api-owner"
+                        ],
+                        "Capell\\ShopApi\\Http\\PurchaseController@offer",
+                        {
+                            "as": "shop-api.v1.offers.show",
+                            "domain": null,
+                            "prefix": "api/v1/shop/{profile}",
+                            "where": {
+                                "cart": "[a-f0-9]{32}",
+                                "profile": "[a-z][a-z0-9-]{0,63}",
+                                "reference": "[A-F0-9]{16}"
+                            }
+                        }
+                    ],
+                    [
+                        "shop-api.v1.carts.create",
+                        "api/v1/shop/{profile}/carts",
+                        ["POST"],
+                        [
+                            "Capell\\ShopApi\\Http\\PrivateShopApiResponse",
+                            "api",
+                            "Illuminate\\Routing\\Middleware\\ThrottleRequests:shop-api-ingress",
+                            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+                            "Capell\\ShopApi\\Http\\UseShopApiProfile",
+                            "Illuminate\\Routing\\Middleware\\ThrottleRequests:shop-api-owner"
+                        ],
+                        "Capell\\ShopApi\\Http\\PurchaseController@createCart",
+                        {
+                            "as": "shop-api.v1.carts.create",
+                            "domain": null,
+                            "prefix": "api/v1/shop/{profile}",
+                            "where": {
+                                "cart": "[a-f0-9]{32}",
+                                "profile": "[a-z][a-z0-9-]{0,63}",
+                                "reference": "[A-F0-9]{16}"
+                            }
+                        }
+                    ],
+                    [
+                        "shop-api.v1.carts.show",
+                        "api/v1/shop/{profile}/carts/{cart}",
+                        ["GET", "HEAD"],
+                        [
+                            "Capell\\ShopApi\\Http\\PrivateShopApiResponse",
+                            "api",
+                            "Illuminate\\Routing\\Middleware\\ThrottleRequests:shop-api-ingress",
+                            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+                            "Capell\\ShopApi\\Http\\UseShopApiProfile",
+                            "Illuminate\\Routing\\Middleware\\ThrottleRequests:shop-api-owner"
+                        ],
+                        "Capell\\ShopApi\\Http\\PurchaseController@cart",
+                        {
+                            "as": "shop-api.v1.carts.show",
+                            "domain": null,
+                            "prefix": "api/v1/shop/{profile}",
+                            "where": {
+                                "cart": "[a-f0-9]{32}",
+                                "profile": "[a-z][a-z0-9-]{0,63}",
+                                "reference": "[A-F0-9]{16}"
+                            }
+                        }
+                    ],
+                    [
+                        "shop-api.v1.carts.lines.set",
+                        "api/v1/shop/{profile}/carts/{cart}/lines",
+                        ["PUT"],
+                        [
+                            "Capell\\ShopApi\\Http\\PrivateShopApiResponse",
+                            "api",
+                            "Illuminate\\Routing\\Middleware\\ThrottleRequests:shop-api-ingress",
+                            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+                            "Capell\\ShopApi\\Http\\UseShopApiProfile",
+                            "Illuminate\\Routing\\Middleware\\ThrottleRequests:shop-api-owner"
+                        ],
+                        "Capell\\ShopApi\\Http\\PurchaseController@setLine",
+                        {
+                            "as": "shop-api.v1.carts.lines.set",
+                            "domain": null,
+                            "prefix": "api/v1/shop/{profile}",
+                            "where": {
+                                "cart": "[a-f0-9]{32}",
+                                "profile": "[a-z][a-z0-9-]{0,63}",
+                                "reference": "[A-F0-9]{16}"
+                            }
+                        }
+                    ],
+                    [
+                        "shop-api.v1.checkout.quote",
+                        "api/v1/shop/{profile}/carts/{cart}/checkout",
+                        ["POST"],
+                        [
+                            "Capell\\ShopApi\\Http\\PrivateShopApiResponse",
+                            "api",
+                            "Illuminate\\Routing\\Middleware\\ThrottleRequests:shop-api-ingress",
+                            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+                            "Capell\\ShopApi\\Http\\UseShopApiProfile",
+                            "Illuminate\\Routing\\Middleware\\ThrottleRequests:shop-api-owner"
+                        ],
+                        "Capell\\ShopApi\\Http\\PurchaseController@quote",
+                        {
+                            "as": "shop-api.v1.checkout.quote",
+                            "domain": null,
+                            "prefix": "api/v1/shop/{profile}",
+                            "where": {
+                                "cart": "[a-f0-9]{32}",
+                                "profile": "[a-z][a-z0-9-]{0,63}",
+                                "reference": "[A-F0-9]{16}"
+                            }
+                        }
+                    ],
+                    [
+                        "shop-api.v1.orders.place",
+                        "api/v1/shop/{profile}/carts/{cart}/orders",
+                        ["POST"],
+                        [
+                            "Capell\\ShopApi\\Http\\PrivateShopApiResponse",
+                            "api",
+                            "Illuminate\\Routing\\Middleware\\ThrottleRequests:shop-api-ingress",
+                            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+                            "Capell\\ShopApi\\Http\\UseShopApiProfile",
+                            "Illuminate\\Routing\\Middleware\\ThrottleRequests:shop-api-owner"
+                        ],
+                        "Capell\\ShopApi\\Http\\PurchaseController@place",
+                        {
+                            "as": "shop-api.v1.orders.place",
+                            "domain": null,
+                            "prefix": "api/v1/shop/{profile}",
+                            "where": {
+                                "cart": "[a-f0-9]{32}",
+                                "profile": "[a-z][a-z0-9-]{0,63}",
+                                "reference": "[A-F0-9]{16}"
+                            }
+                        }
+                    ],
+                    [
+                        "shop-api.v1.orders.show",
+                        "api/v1/shop/{profile}/carts/{cart}/orders/{reference}",
+                        ["GET", "HEAD"],
+                        [
+                            "Capell\\ShopApi\\Http\\PrivateShopApiResponse",
+                            "api",
+                            "Illuminate\\Routing\\Middleware\\ThrottleRequests:shop-api-ingress",
+                            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+                            "Capell\\ShopApi\\Http\\UseShopApiProfile",
+                            "Illuminate\\Routing\\Middleware\\ThrottleRequests:shop-api-owner"
+                        ],
+                        "Capell\\ShopApi\\Http\\PurchaseController@order",
+                        {
+                            "as": "shop-api.v1.orders.show",
+                            "domain": null,
+                            "prefix": "api/v1/shop/{profile}",
+                            "where": {
+                                "cart": "[a-f0-9]{32}",
+                                "profile": "[a-z][a-z0-9-]{0,63}",
+                                "reference": "[A-F0-9]{16}"
+                            }
+                        }
+                    ],
+                    [
+                        "shop-api.v1.payments.start",
+                        "api/v1/shop/{profile}/carts/{cart}/orders/{reference}/payment",
+                        ["POST"],
+                        [
+                            "Capell\\ShopApi\\Http\\PrivateShopApiResponse",
+                            "api",
+                            "Illuminate\\Routing\\Middleware\\ThrottleRequests:shop-api-ingress",
+                            "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+                            "Capell\\ShopApi\\Http\\UseShopApiProfile",
+                            "Illuminate\\Routing\\Middleware\\ThrottleRequests:shop-api-owner"
+                        ],
+                        "Capell\\ShopApi\\Http\\PurchaseController@pay",
+                        {
+                            "as": "shop-api.v1.payments.start",
+                            "domain": null,
+                            "prefix": "api/v1/shop/{profile}",
+                            "where": {
+                                "cart": "[a-f0-9]{32}",
+                                "profile": "[a-z][a-z0-9-]{0,63}",
+                                "reference": "[A-F0-9]{16}"
+                            }
+                        }
+                    ]
+                ]
+            },
+            "uninstalledSurfaces": {
+                "config-defaults": {
+                    "capell-shop-api.php": {
+                        "profiles": []
+                    }
+                },
+                "config-keys": ["capell-shop-api", "capell-shop-api.profiles"],
+                "config-values": {
+                    "app.providers": [
+                        "Capell\\ShopApi\\Providers\\ShopApiServiceProvider",
+                        "Capell\\ShopApi\\Providers\\ShopApiMigrationMetadataServiceProvider"
+                    ]
+                },
+                "registries": {
+                    "Capell\\Core\\Support\\Migration\\MigrationRootRegistry": {
+                        "roots": {
+                            "capell-app/shop-api": [
+                                {
+                                    "root": "<package>/database/migrations",
+                                    "tables": {
+                                        "2026_11_19_000001_create_shop_api_carts_table": "shop_api_carts"
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "removableUninstalledSurfaces": []
+        }
+    }
+}

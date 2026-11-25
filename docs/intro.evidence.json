@@ -1,0 +1,17 @@
+[
+    {
+        "claim": "A trusted application can create a cart, accept a quote and retrieve its order without Admin or Storefront.",
+        "evidence": ["routes/api.php", "tests/Feature/HeadlessPurchaseTest.php"]
+    },
+    {
+        "claim": "Profiles restrict bearer credentials to a Store, linked Site, Channel, Market, currency, price list and stock location.",
+        "evidence": [
+            "src/Http/UseShopApiProfile.php",
+            "src/Data/ShopApiProfileData.php"
+        ]
+    },
+    {
+        "claim": "A headless buyer can continue to an eligible installed hosted payment provider.",
+        "evidence": ["src/Actions/ShopApiHostedPayments.php"]
+    }
+]
