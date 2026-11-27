@@ -3,6 +3,7 @@
     "kind": "package",
     "capellApiVersion": "^1.0",
     "version": "1.x-dev",
+    "launchStatus": "preview",
     "product": {
         "group": "Capell Commerce",
         "tier": "premium",

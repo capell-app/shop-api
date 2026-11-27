@@ -149,7 +149,7 @@ final readonly class PurchaseController
 
         return ShopApiResponse::json([
             'checkout' => $quote->id, 'subtotal_minor' => $quote->subtotal_minor, 'discount_minor' => $quote->discount_minor ?? 0,
-            'shipping_minor' => $quote->shipping_minor, 'tax_minor' => $quote->tax_minor,
+            'shipping_minor' => $quote->shipping_minor, 'tax_minor' => $quote->tax_minor, 'prices_include_tax' => $quote->prices_include_tax,
             'total_minor' => $quote->total_minor, 'currency' => $quote->currency, 'expires_at' => $quote->expires_at,
         ], 201);
     }
@@ -246,6 +246,7 @@ final readonly class PurchaseController
             'reference' => $reference, 'status' => $order->status->value,
             'subtotal_minor' => $order->subtotal_minor, 'discount_minor' => $order->discount_minor ?? 0,
             'shipping_minor' => $order->shipping_minor, 'tax_minor' => $order->tax_minor, 'total_minor' => $order->total_minor,
+            'prices_include_tax' => $order->prices_include_tax,
             'currency' => $order->currency, 'expires_at' => $order->expires_at, 'payment_methods' => $this->payments->options($order),
         ], $status);
     }

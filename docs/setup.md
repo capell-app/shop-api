@@ -4,7 +4,7 @@ Use the reviewed Shop 1.x development source until a Shop release includes hoste
 
 Define a profile under `capell-shop-api.profiles` in trusted host configuration. Set `token_ids` to the allowed Sanctum token IDs and provide `store_id`, `site_id`, `channel`, `market_id`, `currency`, `price_list_id` and `stock_location_id`. Use a Shop-linked Site and an active Shop Channel, Market, price list and stock location. A product offered through this profile can exist without a CMS page. Changing scope requires starting a new cart.
 
-Send `Authorization: Bearer <token>` with all requests. Add a stable `Idempotency-Key` on cart creation and order placement, and reuse that key when retrying the same request.
+Send `Authorization: Bearer <token>` with all requests. [Tokens, profiles and errors](tokens-and-checkout.md) shows how to issue the token, bind it to a profile, and handle rate limits and error codes. Add a stable `Idempotency-Key` on cart creation and order placement, and reuse that key when retrying the same request.
 
 | Method | Path relative to `/api/v1/shop/{profile}` | Input and result                                                                                                                                              |
 | ------ | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -7,9 +7,10 @@ namespace Capell\ShopApi\Tests\Fixtures;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User;
+use Laravel\Sanctum\Contracts\HasApiTokens as HasApiTokensContract;
 use Laravel\Sanctum\HasApiTokens;
 
-final class HeadlessShopUser extends User
+final class HeadlessShopUser extends User implements HasApiTokensContract
 {
     use HasApiTokens;
 
