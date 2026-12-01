@@ -2,7 +2,7 @@
     "manifest-version": 3,
     "kind": "package",
     "capellApiVersion": "^1.0",
-    "version": "1.x-dev",
+    "version": "1.0.0",
     "launchStatus": "preview",
     "product": {
         "group": "Capell Commerce",
@@ -162,6 +162,24 @@
     },
     "marketplace": {
         "summary": "Authenticated headless checkout for Capell Shop.",
+        "faq": [
+            {
+                "question": "What do I need to give my app access to Shop API?",
+                "answer": "You need Shop 1.x from 1.0.10 and a Sanctum personal access token with the shop:checkout ability. Put the token ID in token_ids under the named profile in capell-shop-api.profiles. The profile sets the Store, site, channel, market, currency, price list and stock location for requests."
+            },
+            {
+                "question": "Which parts of checkout can my app handle through the API?",
+                "answer": "Your app can look up an offer by SKU, manage a cart, request a checkout quote, place an order and read its status and totals. To take payment, enable a compatible hosted payment option. The payment endpoint returns an action_url for the buyer to open with that provider."
+            },
+            {
+                "question": "What should my app do if a cart or order request times out?",
+                "answer": "Use the same Idempotency-Key of up to 128 bytes when retrying the same cart creation or order placement request. Shop API uses the key to find the original cart for that profile and token, or to identify the original order placement for that cart. A cart line update with a stale version returns HTTP 409. Read the cart again for its current version before retrying the update."
+            },
+            {
+                "question": "How many requests can my app make?",
+                "answer": "Shop API applies two limits. The IP address limit is 120 requests per minute and the authenticated token limit is 60 requests per minute. A token shares its allowance across profiles."
+            }
+        ],
         "screenshots": [
             {
                 "path": "docs/screenshots/shop-api-host-integration.png",

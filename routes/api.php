@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Capell\Shop\Support\ShopOrderReferenceFormat;
 use Capell\ShopApi\Http\PrivateShopApiResponse;
 use Capell\ShopApi\Http\PurchaseController;
 use Capell\ShopApi\Http\UseShopApiProfile;
@@ -10,7 +11,7 @@ use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('api/v1/shop/{profile}')->name('shop-api.v1.')
-    ->where(['profile' => '[a-z][a-z0-9-]{0,63}', 'cart' => '[a-f0-9]{32}', 'reference' => '[A-F0-9]{16}'])
+    ->where(['profile' => '[a-z][a-z0-9-]{0,63}', 'cart' => '[a-f0-9]{32}', 'reference' => ShopOrderReferenceFormat::PATTERN])
     ->middleware([
         PrivateShopApiResponse::class,
         'api',

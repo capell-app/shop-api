@@ -20,6 +20,7 @@ use Capell\Shop\Actions\RecordShopReturnAction;
 use Capell\Shop\Actions\RecordStockMovementAction;
 use Capell\Shop\Actions\RecordVerifiedShopPaymentAction;
 use Capell\Shop\Actions\SetProductAvailabilityAction;
+use Capell\Shop\Contracts\ShopOrderReferenceGenerator;
 use Capell\Shop\Data\ChannelMarketData;
 use Capell\Shop\Data\CreateShopPaymentIntentData;
 use Capell\Shop\Data\CreateStockLocationData;
@@ -59,6 +60,15 @@ use Illuminate\Support\Facades\Auth;
 uses(ShopApiTestCase::class);
 
 it('completes one headless sale and refund with Admin and Storefront absent', function (): void {
+    // The host site numbers its own orders, so the order routes must accept its reference format, not only Shop's hex default.
+    app()->instance(ShopOrderReferenceGenerator::class, new readonly class implements ShopOrderReferenceGenerator
+    {
+        #[Override]
+        public function generate(ShopOrder $order, int $attempt): string
+        {
+            return 'API-order_1';
+        }
+    });
     expect(CapellCore::isPackageInstalled('capell-app/admin'))->toBeFalse()
         ->and(CapellCore::isPackageInstalled('capell-app/shop-storefront'))->toBeFalse()
         ->and(CapellCore::isPackageInstalled('capell-app/api'))->toBeFalse()
@@ -156,6 +166,7 @@ it('completes one headless sale and refund with Admin and Storefront absent', fu
         ->assertJsonPath('payment_methods.0.key', 'fixture.hosted');
     $reference = $placed->json('reference');
     assert(is_string($reference));
+    expect($reference)->toBe('API-order_1');
     $this->postJson($cartUrl . '/orders', ['checkout' => $fresh->json('checkout')], ['Idempotency-Key' => 'place-1'])
         ->assertCreated()->assertJsonPath('reference', $reference);
     config(['shop.automatic_promotions' => []]);

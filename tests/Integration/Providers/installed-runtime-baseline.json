@@ -5,7 +5,7 @@
         "default": {
             "source": {
                 "ref": "HEAD",
-                "commit": "51bf05924109e3231ff274d2a726a7be853fec09",
+                "commit": "8e4ee1c011d0bdd22313e9373eeab318b16c5253",
                 "providers": {
                     "Providers/ShopApiMigrationMetadataServiceProvider.php": "a6fa84ebddb0af12ca5f266140b8a197edade9455e5debb3af80edd0e81ac8e7",
                     "Providers/ShopApiServiceProvider.php": "618a3184ced36fcd4d45b5e6bc200a29d5e6e4f2424dd45c7a4e1dbf46a32255"
@@ -67,7 +67,7 @@
                             "where": {
                                 "cart": "[a-f0-9]{32}",
                                 "profile": "[a-z][a-z0-9-]{0,63}",
-                                "reference": "[A-F0-9]{16}"
+                                "reference": "[A-Za-z0-9][A-Za-z0-9_-]{0,31}"
                             }
                         }
                     ],
@@ -91,7 +91,7 @@
                             "where": {
                                 "cart": "[a-f0-9]{32}",
                                 "profile": "[a-z][a-z0-9-]{0,63}",
-                                "reference": "[A-F0-9]{16}"
+                                "reference": "[A-Za-z0-9][A-Za-z0-9_-]{0,31}"
                             }
                         }
                     ],
@@ -115,7 +115,7 @@
                             "where": {
                                 "cart": "[a-f0-9]{32}",
                                 "profile": "[a-z][a-z0-9-]{0,63}",
-                                "reference": "[A-F0-9]{16}"
+                                "reference": "[A-Za-z0-9][A-Za-z0-9_-]{0,31}"
                             }
                         }
                     ],
@@ -139,7 +139,7 @@
                             "where": {
                                 "cart": "[a-f0-9]{32}",
                                 "profile": "[a-z][a-z0-9-]{0,63}",
-                                "reference": "[A-F0-9]{16}"
+                                "reference": "[A-Za-z0-9][A-Za-z0-9_-]{0,31}"
                             }
                         }
                     ],
@@ -163,7 +163,7 @@
                             "where": {
                                 "cart": "[a-f0-9]{32}",
                                 "profile": "[a-z][a-z0-9-]{0,63}",
-                                "reference": "[A-F0-9]{16}"
+                                "reference": "[A-Za-z0-9][A-Za-z0-9_-]{0,31}"
                             }
                         }
                     ],
@@ -187,7 +187,7 @@
                             "where": {
                                 "cart": "[a-f0-9]{32}",
                                 "profile": "[a-z][a-z0-9-]{0,63}",
-                                "reference": "[A-F0-9]{16}"
+                                "reference": "[A-Za-z0-9][A-Za-z0-9_-]{0,31}"
                             }
                         }
                     ],
@@ -211,7 +211,7 @@
                             "where": {
                                 "cart": "[a-f0-9]{32}",
                                 "profile": "[a-z][a-z0-9-]{0,63}",
-                                "reference": "[A-F0-9]{16}"
+                                "reference": "[A-Za-z0-9][A-Za-z0-9_-]{0,31}"
                             }
                         }
                     ],
@@ -235,7 +235,7 @@
                             "where": {
                                 "cart": "[a-f0-9]{32}",
                                 "profile": "[a-z][a-z0-9-]{0,63}",
-                                "reference": "[A-F0-9]{16}"
+                                "reference": "[A-Za-z0-9][A-Za-z0-9_-]{0,31}"
                             }
                         }
                     ]

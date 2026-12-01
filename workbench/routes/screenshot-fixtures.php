@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Capell\Core\Models\Site;
 use Capell\Core\Support\TableName;
+use Capell\ScreenshotFixtures\FixtureState;
 use Capell\Shop\Actions\AllowMarketCurrencyAction;
 use Capell\Shop\Actions\CreateChannelAction;
 use Capell\Shop\Actions\CreateMarketAction;
@@ -56,7 +57,8 @@ use Laravel\Sanctum\SanctumServiceProvider;
 const SHOP_API_SCREENSHOT_STORE = 'harbour-studio-app';
 const SHOP_API_SCREENSHOT_PROFILE = 'harbour-studio-app';
 
-$disposable = static fn (): bool => app()->environment('local', 'testing') && getenv('CAPELL_SCREENSHOT_FIXTURE') === 'record-state';
+// FixtureState is the capture checkout's own class; an installed copy of the package has none, so it stays closed.
+$disposable = static fn (): bool => class_exists(FixtureState::class) && FixtureState::isSelectedRecordStateApplication();
 
 if (! $disposable()) {
     return;
