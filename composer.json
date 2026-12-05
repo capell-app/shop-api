@@ -18,6 +18,7 @@
     },
     "autoload-dev": {
         "psr-4": {
+            "Acme\\ShopGuide\\": "tests/Fixtures/GuideExamples/",
             "Capell\\ShopApi\\Tests\\": "tests/"
         }
     },
