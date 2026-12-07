@@ -59,6 +59,9 @@
             "migrationFiles": ["2026_11_19_000001_create_shop_api_carts_table"]
         }
     ],
+    "uninstall": {
+        "dataBehaviour": "keeps"
+    },
     "database": {
         "migrations": true,
         "settings": false,

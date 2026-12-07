@@ -10,7 +10,7 @@ Use a test payment account before taking real orders. Use Shop’s trusted workf
 
 - **Price and availability:** Check current availability and price on the [Capell Marketplace listing](https://capell.app/marketplace/extensions/shop-api).
 - **Licence:** Check the licence terms on the [Capell Marketplace listing](https://capell.app/marketplace/extensions/shop-api).
-- **Requires:** `PHP ^8.4`, `capell-app/core ^1.0.78`, `capell-app/shop ^1.0.10`, `laravel/sanctum ^4.0`, `lorisleiva/laravel-actions ^2.8`, `spatie/laravel-package-tools ^1.14.1`.
+- **Requires:** `PHP ^8.4`, `capell-app/core ^1.0.87`, `capell-app/shop ^1.0.10`, `laravel/sanctum ^4.0`, `lorisleiva/laravel-actions ^2.8`, `spatie/laravel-package-tools ^1.14.1`.
 - **Install:** `composer require capell-app/shop-api:@beta`.
 
 ## Quick Start
@@ -28,7 +28,7 @@ A trusted integration uses the same Shop quote, reservation, order and payment a
 
 ## Limits And Pitfalls
 
-- Install the required Capell packages at the versions in `composer.json`: `capell-app/core ^1.0.78`, `capell-app/shop ^1.0.10`.
+- Install the required Capell packages at the versions in `composer.json`: `capell-app/core ^1.0.87`, `capell-app/shop ^1.0.10`.
 - Run migrations before opening package resources or public routes.
 - Review middleware, throttling, signatures, and public-output safety in `routes/api.php` before exposing routes.
 
