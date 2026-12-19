@@ -9,7 +9,7 @@ Choose one Store, Site, Channel, Market, currency, price list and stock location
 Use a test payment account before taking real orders. Use Shop’s trusted workflows to check payment, ship or hand over goods, and record returns and refunds.
 
 - **Price and availability:** Check current availability and price on the [Capell Marketplace listing](https://capell.app/marketplace/extensions/shop-api).
-- **Licence:** Check the licence terms on the [Capell Marketplace listing](https://capell.app/marketplace/extensions/shop-api).
+- **Licence:** Published under MIT in `composer.json`.
 - **Requires:** `PHP ^8.4`, `capell-app/core ^1.0.87`, `capell-app/shop ^1.0.10`, `laravel/sanctum ^4.0`, `lorisleiva/laravel-actions ^2.8`, `spatie/laravel-package-tools ^1.14.1`.
 - **Install:** `composer require capell-app/shop-api:@beta`.
 
