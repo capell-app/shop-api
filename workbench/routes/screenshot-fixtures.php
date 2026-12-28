@@ -54,8 +54,9 @@ use Laravel\Sanctum\HasApiTokens;
 use Laravel\Sanctum\PersonalAccessToken;
 use Laravel\Sanctum\SanctumServiceProvider;
 
-const SHOP_API_SCREENSHOT_STORE = 'harbour-studio-app';
-const SHOP_API_SCREENSHOT_PROFILE = 'harbour-studio-app';
+// Two applications in one process, as in a test run, load this file twice.
+defined('SHOP_API_SCREENSHOT_STORE') || define('SHOP_API_SCREENSHOT_STORE', 'harbour-studio-app');
+defined('SHOP_API_SCREENSHOT_PROFILE') || define('SHOP_API_SCREENSHOT_PROFILE', 'harbour-studio-app');
 
 // FixtureState is the capture checkout's own class; an installed copy of the package has none, so it stays closed.
 $disposable = static fn (): bool => class_exists(FixtureState::class) && FixtureState::isSelectedRecordStateApplication();
