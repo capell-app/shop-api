@@ -37,6 +37,62 @@
                 }
             },
             "screenshotPath": "packages/shop-api/docs/screenshots/shop-api-host-integration.png"
+        },
+        {
+            "id": "shop-api-close-up",
+            "title": "Close-up of a basket built through the API.",
+            "package": "shop-api",
+            "surface": "frontend",
+            "targetType": "frontend-url",
+            "target": "/screenshot-fixtures/shop-api/host-integration",
+            "url": "/screenshot-fixtures/shop-api/host-integration",
+            "required": true,
+            "user": false,
+            "entryState": {
+                "state": "host-integration",
+                "tokenPlaceholder": "{attempt-token}",
+                "setup": {
+                    "command": "capell:shop-api-screenshot-state",
+                    "args": []
+                },
+                "restore": {
+                    "command": "capell:shop-api-screenshot-state",
+                    "args": []
+                }
+            },
+            "fixtureKind": "documentation-outcome-fixture",
+            "waitFor": "[data-shop-api-capture-total]",
+            "requiredViewport": {
+                "width": 1200,
+                "height": 1000
+            },
+            "colorSchemes": ["light"],
+            "closeUp": {
+                "selector": "[data-shop-api-capture-total]",
+                "width": 560,
+                "height": 404,
+                "offsetX": -95,
+                "offsetY": -156,
+                "frame": {
+                    "ground": "blue",
+                    "part": {
+                        "x": 23,
+                        "y": 34,
+                        "width": 342,
+                        "height": 350
+                    },
+                    "focus": {
+                        "x": 26,
+                        "y": 238,
+                        "width": 336,
+                        "height": 145
+                    },
+                    "zoom": 1.05
+                }
+            },
+            "useCase": "Someone choosing an extension sees a basket built through the API, large enough to read on a phone.",
+            "notes": "Leads the Marketplace gallery. The frame's part and focus are CSS pixels of the capture: look at the picture after a change to the screen.",
+            "screenshotPath": "packages/shop-api/docs/screenshots/shop-api-close-up.webp"
         }
     ]
 }

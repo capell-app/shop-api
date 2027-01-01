@@ -34,9 +34,12 @@ A trusted integration uses the same Shop quote, reservation, order and payment a
 
 ## Screens And Workflow
 
+![Close-up of a basket built through the API](docs/screenshots/shop-api-close-up.webp)
+
 ![A host app's product card and basket built from Shop API responses](docs/screenshots/shop-api-host-integration.png)
 
 - A host app's product card and basket built from Shop API responses (frontend).
+- Close-up of a basket built through the API (frontend).
 
 ## Install Impact
 

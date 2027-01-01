@@ -35,6 +35,7 @@ A trusted integration uses the same Shop quote, reservation, order and payment a
 ## Screens And Workflow
 
 - A host app's product card and basket built from Shop API responses (frontend).
+- Close-up of a basket built through the API (frontend).
 
 ## Install Impact
 

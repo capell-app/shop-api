@@ -5,7 +5,7 @@
         "default": {
             "source": {
                 "ref": "HEAD",
-                "commit": "8e4ee1c011d0bdd22313e9373eeab318b16c5253",
+                "commit": "dbf651c88765e2cf1b00e0cc2c7192adf88fe07e",
                 "providers": {
                     "Providers/ShopApiMigrationMetadataServiceProvider.php": "a6fa84ebddb0af12ca5f266140b8a197edade9455e5debb3af80edd0e81ac8e7",
                     "Providers/ShopApiServiceProvider.php": "618a3184ced36fcd4d45b5e6bc200a29d5e6e4f2424dd45c7a4e1dbf46a32255"
@@ -53,8 +53,8 @@
                         ["GET", "HEAD"],
                         [
                             "Capell\\ShopApi\\Http\\PrivateShopApiResponse",
+                            "Capell\\ShopApi\\Http\\LimitShopApiCallers",
                             "api",
-                            "Illuminate\\Routing\\Middleware\\ThrottleRequests:shop-api-ingress",
                             "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
                             "Capell\\ShopApi\\Http\\UseShopApiProfile",
                             "Illuminate\\Routing\\Middleware\\ThrottleRequests:shop-api-owner"
@@ -77,8 +77,8 @@
                         ["POST"],
                         [
                             "Capell\\ShopApi\\Http\\PrivateShopApiResponse",
+                            "Capell\\ShopApi\\Http\\LimitShopApiCallers",
                             "api",
-                            "Illuminate\\Routing\\Middleware\\ThrottleRequests:shop-api-ingress",
                             "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
                             "Capell\\ShopApi\\Http\\UseShopApiProfile",
                             "Illuminate\\Routing\\Middleware\\ThrottleRequests:shop-api-owner"
@@ -101,8 +101,8 @@
                         ["GET", "HEAD"],
                         [
                             "Capell\\ShopApi\\Http\\PrivateShopApiResponse",
+                            "Capell\\ShopApi\\Http\\LimitShopApiCallers",
                             "api",
-                            "Illuminate\\Routing\\Middleware\\ThrottleRequests:shop-api-ingress",
                             "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
                             "Capell\\ShopApi\\Http\\UseShopApiProfile",
                             "Illuminate\\Routing\\Middleware\\ThrottleRequests:shop-api-owner"
@@ -125,8 +125,8 @@
                         ["PUT"],
                         [
                             "Capell\\ShopApi\\Http\\PrivateShopApiResponse",
+                            "Capell\\ShopApi\\Http\\LimitShopApiCallers",
                             "api",
-                            "Illuminate\\Routing\\Middleware\\ThrottleRequests:shop-api-ingress",
                             "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
                             "Capell\\ShopApi\\Http\\UseShopApiProfile",
                             "Illuminate\\Routing\\Middleware\\ThrottleRequests:shop-api-owner"
@@ -149,8 +149,8 @@
                         ["POST"],
                         [
                             "Capell\\ShopApi\\Http\\PrivateShopApiResponse",
+                            "Capell\\ShopApi\\Http\\LimitShopApiCallers",
                             "api",
-                            "Illuminate\\Routing\\Middleware\\ThrottleRequests:shop-api-ingress",
                             "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
                             "Capell\\ShopApi\\Http\\UseShopApiProfile",
                             "Illuminate\\Routing\\Middleware\\ThrottleRequests:shop-api-owner"
@@ -173,8 +173,8 @@
                         ["POST"],
                         [
                             "Capell\\ShopApi\\Http\\PrivateShopApiResponse",
+                            "Capell\\ShopApi\\Http\\LimitShopApiCallers",
                             "api",
-                            "Illuminate\\Routing\\Middleware\\ThrottleRequests:shop-api-ingress",
                             "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
                             "Capell\\ShopApi\\Http\\UseShopApiProfile",
                             "Illuminate\\Routing\\Middleware\\ThrottleRequests:shop-api-owner"
@@ -197,8 +197,8 @@
                         ["GET", "HEAD"],
                         [
                             "Capell\\ShopApi\\Http\\PrivateShopApiResponse",
+                            "Capell\\ShopApi\\Http\\LimitShopApiCallers",
                             "api",
-                            "Illuminate\\Routing\\Middleware\\ThrottleRequests:shop-api-ingress",
                             "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
                             "Capell\\ShopApi\\Http\\UseShopApiProfile",
                             "Illuminate\\Routing\\Middleware\\ThrottleRequests:shop-api-owner"
@@ -221,8 +221,8 @@
                         ["POST"],
                         [
                             "Capell\\ShopApi\\Http\\PrivateShopApiResponse",
+                            "Capell\\ShopApi\\Http\\LimitShopApiCallers",
                             "api",
-                            "Illuminate\\Routing\\Middleware\\ThrottleRequests:shop-api-ingress",
                             "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
                             "Capell\\ShopApi\\Http\\UseShopApiProfile",
                             "Illuminate\\Routing\\Middleware\\ThrottleRequests:shop-api-owner"

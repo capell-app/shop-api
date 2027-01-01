@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Capell\Shop\Support\ShopOrderReferenceFormat;
+use Capell\ShopApi\Http\LimitShopApiCallers;
 use Capell\ShopApi\Http\PrivateShopApiResponse;
 use Capell\ShopApi\Http\PurchaseController;
 use Capell\ShopApi\Http\UseShopApiProfile;
@@ -14,8 +15,9 @@ Route::prefix('api/v1/shop/{profile}')->name('shop-api.v1.')
     ->where(['profile' => '[a-z][a-z0-9-]{0,63}', 'cart' => '[a-f0-9]{32}', 'reference' => ShopOrderReferenceFormat::PATTERN])
     ->middleware([
         PrivateShopApiResponse::class,
+        // Before "api": sign-in takes the place of the first of Laravel's own middleware on the route.
+        LimitShopApiCallers::class,
         'api',
-        ThrottleRequests::class . ':shop-api-ingress',
         Authenticate::class . ':sanctum',
         UseShopApiProfile::class,
         ThrottleRequests::class . ':shop-api-owner',

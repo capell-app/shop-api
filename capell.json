@@ -56,7 +56,10 @@
             "type": "migration",
             "class": "Capell\\ShopApi\\Manifest\\ShopApiMigrationsContribution",
             "tables": ["shop_api_carts"],
-            "migrationFiles": ["2026_11_19_000001_create_shop_api_carts_table"]
+            "migrationFiles": [
+                "2026_11_19_000001_create_shop_api_carts_table",
+                "2026_12_30_000010_index_the_columns_shop_api_looks_up"
+            ]
         }
     ],
     "uninstall": {
@@ -184,6 +187,11 @@
             }
         ],
         "screenshots": [
+            {
+                "path": "docs/screenshots/shop-api-close-up.webp",
+                "alt": "Basket in a shop’s own app with two large candles totalling £56.00.",
+                "caption": "Your own shop front can build a basket through the API."
+            },
             {
                 "path": "docs/screenshots/shop-api-host-integration.png",
                 "alt": "A host app's product card and basket beside the Shop API requests and responses that build them.",

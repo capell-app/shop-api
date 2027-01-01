@@ -29,6 +29,7 @@ Shop API is an **Available** Capell package in the **Capell Commerce** product g
 ### Migrations
 
 - `packages/shop-api/database/migrations/2026_11_19_000001_create_shop_api_carts_table.php`
+- `packages/shop-api/database/migrations/2026_12_30_000010_index_the_columns_shop_api_looks_up.php`
 
 ### Models
 
@@ -63,7 +64,7 @@ Shop API is an **Available** Capell package in the **Capell Commerce** product g
 
 - Required tables: `shop_api_carts`.
 - Models: `ShopApiCart`.
-- Migration files: `2026_11_19_000001_create_shop_api_carts_table.php`.
+- Migration files: `2026_11_19_000001_create_shop_api_carts_table.php`, `2026_12_30_000010_index_the_columns_shop_api_looks_up.php`.
 - Migration impact: run host migrations through the package install flow before opening package surfaces.
 - Deletion/retention behaviour: migrations declare restricted-delete relationships; no timed pruning or retention schedule is declared in `capell.json`.
 

@@ -92,6 +92,17 @@ it('gives each token its own owner allowance of sixty requests a minute', functi
     $this->withToken($second['token'])->getJson($url)->assertUnprocessable();
 });
 
+it('has the limit per network address that the guide names', function (): void {
+    // The guide names one limit for each network address and one for each token.
+    $url = '/api/v1/shop/acme-web/offers?sku=api-small';
+
+    for ($call = 0; $call < 120; $call++) {
+        $this->getJson($url)->assertUnauthorized();
+    }
+
+    $this->getJson($url)->assertTooManyRequests()->assertHeader('Retry-After')->assertHeader('X-Robots-Tag', 'noindex, nofollow');
+});
+
 it('lists exactly the error codes the API can return in the guide', function (): void {
     // Bug caught: a new or renamed error code the guide's table does not mention, or a documented code that no longer exists.
     $codes = [];
